@@ -4,9 +4,12 @@
   --primary-light: #dbeafe;
   --accent: #f59e0b;
   --text: #1e3a5f;
-  --muted: #8a9bb5;
-  --good: #1f8f63;
+  --muted: #6b86a8;
+  --good: #1f9d6b;
+  --good-light: #e6f7ef;
   --bad: #d94b4b;
+  --bad-light: #fde8e8;
+  --border: #e3ebf7;
 }
 
 * {
@@ -27,18 +30,45 @@ body {
 
 .app {
   width: 100%;
-  max-width: 560px;
+  max-width: 600px;
   background: #ffffff;
-  border-radius: 16px;
+  border-radius: 20px;
   padding: 28px;
-  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.18);
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.18);
   border-top: 6px solid var(--accent);
 }
 
-h1 {
-  margin: 0 0 20px;
-  text-align: center;
+/* Header and progress */
+.app-header h1 {
+  margin: 0;
   color: var(--primary-dark);
+}
+
+.subtitle {
+  margin: 4px 0 14px;
+  color: var(--muted);
+}
+
+.progress {
+  height: 10px;
+  background: var(--primary-light);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--good);
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.progress-label {
+  margin: 6px 0 20px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: right;
 }
 
 /* Add-task form */
@@ -52,11 +82,11 @@ h1 {
   flex: 1;
   min-width: 0;
   padding: 12px 14px;
-  border: 2px solid var(--primary-light);
-  border-radius: 10px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
   font-size: 1rem;
-  color: var(--text);
   font-family: inherit;
+  color: var(--text);
 }
 
 .todo-input:focus,
@@ -66,9 +96,9 @@ h1 {
 }
 
 .btn {
-  padding: 12px 20px;
+  padding: 12px 22px;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--primary);
   color: #ffffff;
   font-size: 1rem;
@@ -81,17 +111,60 @@ h1 {
   transform: translateY(-2px);
 }
 
+/* Messages */
 .message {
   min-height: 1.4em;
   margin: 8px 0 0;
-  color: var(--bad);
   font-weight: bold;
 }
 
-.counter {
-  margin: 4px 0 12px;
-  color: var(--muted);
-  font-size: 0.95rem;
+.message.error   { color: var(--bad); }
+.message.success { color: var(--good); }
+
+/* Sections */
+.section {
+  margin-top: 20px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  color: var(--primary-dark);
+}
+
+.count {
+  margin-left: 6px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 0.8rem;
+}
+
+.count.done {
+  background: var(--good-light);
+  color: var(--good);
+}
+
+.link-btn {
+  border: none;
+  background: none;
+  color: var(--bad);
+  font-size: 0.9rem;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none;
 }
 
 /* Task list */
@@ -107,21 +180,15 @@ h1 {
   gap: 12px;
   padding: 12px 14px;
   margin-bottom: 10px;
-  background: #f3f7ff;
-  border-left: 4px solid var(--primary);
-  border-radius: 10px;
+  background: #ffffff;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.todo-item.completed {
-  border-left-color: var(--good);
-  background: #eef9f3;
-}
-
-.todo-item input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--good);
-  cursor: pointer;
+.todo-item:hover {
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+  transform: translateY(-1px);
 }
 
 .todo-text {
@@ -129,47 +196,117 @@ h1 {
   word-break: break-word;
 }
 
+/* Round checkbox */
+.todo-item input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  display: grid;
+  place-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.todo-item input[type="checkbox"]::after {
+  content: "✓";
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  transform: scale(0);
+  transition: transform 0.2s ease;
+}
+
+.todo-item input[type="checkbox"]:hover {
+  background: var(--primary-light);
+}
+
+.todo-item input[type="checkbox"]:checked {
+  background: var(--good);
+  border-color: var(--good);
+}
+
+.todo-item input[type="checkbox"]:checked::after {
+  transform: scale(1);
+}
+
+/* Completed task: calm green card, no line through the text */
+.todo-item.completed {
+  background: var(--good-light);
+  border-color: #c9ecdb;
+}
+
 .todo-item.completed .todo-text {
-  text-decoration: line-through;
   color: var(--muted);
 }
 
+/* Icon buttons */
 .actions {
   display: flex;
-  gap: 6px;
+  gap: 4px;
 }
 
-.edit-btn,
-.delete-btn {
-  padding: 6px 12px;
+.icon-btn {
+  display: grid;
+  place-content: center;
+  width: 36px;
+  height: 36px;
   border: none;
-  border-radius: 8px;
-  color: #ffffff;
-  font-size: 0.9rem;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
   cursor: pointer;
-  transition: opacity 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.edit-btn {
-  background: var(--accent);
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
 }
 
-.delete-btn {
-  background: var(--bad);
+.icon-btn.edit:hover {
+  background: var(--primary-light);
+  color: var(--primary);
 }
 
-.edit-btn:hover,
-.delete-btn:hover {
-  opacity: 0.85;
+.icon-btn.delete:hover {
+  background: var(--bad-light);
+  color: var(--bad);
 }
 
+/* Save / Cancel buttons while editing */
+.btn-small {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-small.primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-small.ghost {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+/* Empty messages */
 .empty {
+  padding: 18px 0;
   text-align: center;
   color: var(--muted);
-  padding: 20px 0;
 }
 
-/* Responsive */
+/* Small phones */
 @media (max-width: 480px) {
   .app {
     padding: 20px;
@@ -179,8 +316,9 @@ h1 {
     flex-wrap: wrap;
   }
 
-  .todo-text {
-    flex-basis: calc(100% - 40px);
+  .todo-text,
+  .edit-input {
+    flex-basis: calc(100% - 44px);
   }
 
   .actions {

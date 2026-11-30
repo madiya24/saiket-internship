@@ -1,40 +1,94 @@
-// 1. State: the list of tasks (loaded from the browser if saved before)
+// 1. State
 let todos = JSON.parse(localStorage.getItem("todos")) || [];
 let editingId = null;
+let messageTimer;
 
 // 2. Grab the HTML elements
 const form = document.getElementById("todo-form");
 const input = document.getElementById("todo-input");
-const list = document.getElementById("todo-list");
+const todoList = document.getElementById("todo-list");
+const doneList = document.getElementById("done-list");
 const messageEl = document.getElementById("message");
-const counterEl = document.getElementById("counter");
+const subtitleEl = document.getElementById("subtitle");
+const progressFill = document.getElementById("progress-fill");
+const progressLabel = document.getElementById("progress-label");
+const todoCount = document.getElementById("todo-count");
+const doneCount = document.getElementById("done-count");
+const clearBtn = document.getElementById("clear-btn");
 
-// 3. Save the list in the browser
+// 3. Icons (small SVG drawings)
+const editIcon =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+const deleteIcon =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>';
+
+// 4. Save and messages
 function save() {
   localStorage.setItem("todos", JSON.stringify(todos));
 }
 
-// 4. Draw everything on the page
-function render() {
-  list.innerHTML = "";
+function showMessage(text, type = "error") {
+  clearTimeout(messageTimer);
+  messageEl.textContent = text;
+  messageEl.className = "message " + type;
 
-  if (todos.length === 0) {
-    const empty = document.createElement("li");
-    empty.className = "empty";
-    empty.textContent = "No tasks yet. Add one above!";
-    list.appendChild(empty);
+  if (type === "success") {
+    messageTimer = setTimeout(() => {
+      messageEl.textContent = "";
+    }, 2500);
   }
+}
 
-  todos.forEach((todo) => list.appendChild(createItem(todo)));
+// 5. Draw everything on the page
+function render() {
+  const active = todos.filter((todo) => !todo.done);
+  const done = todos.filter((todo) => todo.done);
 
-  const remaining = todos.filter((todo) => !todo.done).length;
-  counterEl.textContent = `${remaining} of ${todos.length} tasks left`;
+  todoList.innerHTML = "";
+  doneList.innerHTML = "";
+
+  if (active.length === 0) {
+    const text =
+      todos.length === 0
+        ? "No tasks yet. Add your first one above!"
+        : "All done! Nothing left to do. 🎉";
+    todoList.appendChild(createEmpty(text));
+  }
+  active.forEach((todo) => todoList.appendChild(createItem(todo)));
+
+  if (done.length === 0) {
+    doneList.appendChild(createEmpty("Completed tasks will appear here."));
+  }
+  done.forEach((todo) => doneList.appendChild(createItem(todo)));
+
+  // Counters, progress and the "Clear all" button
+  todoCount.textContent = active.length;
+  doneCount.textContent = done.length;
+  clearBtn.classList.toggle("hidden", done.length === 0);
+
+  subtitleEl.textContent =
+    active.length === 0
+      ? "You're all caught up!"
+      : `${active.length} ${active.length === 1 ? "task" : "tasks"} left`;
+
+  const percent =
+    todos.length === 0 ? 0 : Math.round((done.length / todos.length) * 100);
+  progressFill.style.width = `${percent}%`;
+  progressLabel.textContent = `${percent}% complete`;
 
   const editField = document.querySelector(".edit-input");
   if (editField) editField.focus();
 }
 
-// 5. Build one task row
+// 6. Build the "empty" message
+function createEmpty(text) {
+  const li = document.createElement("li");
+  li.className = "empty";
+  li.textContent = text;
+  return li;
+}
+
+// 7. Build one task row
 function createItem(todo) {
   const li = document.createElement("li");
   li.className = "todo-item" + (todo.done ? " completed" : "");
@@ -42,6 +96,7 @@ function createItem(todo) {
   const checkbox = document.createElement("input");
   checkbox.type = "checkbox";
   checkbox.checked = todo.done;
+  checkbox.setAttribute("aria-label", "Mark task as completed");
   checkbox.addEventListener("change", () => toggleDone(todo.id));
   li.appendChild(checkbox);
 
@@ -49,7 +104,7 @@ function createItem(todo) {
   actions.className = "actions";
 
   if (todo.id === editingId) {
-    // Edit mode: a text box with Save and Cancel
+    // Edit mode
     const editInput = document.createElement("input");
     editInput.type = "text";
     editInput.className = "edit-input";
@@ -61,47 +116,52 @@ function createItem(todo) {
     li.appendChild(editInput);
 
     const saveBtn = document.createElement("button");
-    saveBtn.className = "edit-btn";
+    saveBtn.className = "btn-small primary";
     saveBtn.textContent = "Save";
     saveBtn.addEventListener("click", () => saveEdit(todo.id, editInput.value));
 
     const cancelBtn = document.createElement("button");
-    cancelBtn.className = "delete-btn";
+    cancelBtn.className = "btn-small ghost";
     cancelBtn.textContent = "Cancel";
     cancelBtn.addEventListener("click", cancelEdit);
 
     actions.append(saveBtn, cancelBtn);
   } else {
-    // Normal mode: the text with Edit and Delete
+    // Normal mode
     const text = document.createElement("span");
     text.className = "todo-text";
     text.textContent = todo.text;
     li.appendChild(text);
 
-    const editBtn = document.createElement("button");
-    editBtn.className = "edit-btn";
-    editBtn.textContent = "Edit";
-    editBtn.addEventListener("click", () => startEdit(todo.id));
+    // Only unfinished tasks can be edited
+    if (!todo.done) {
+      const editBtn = document.createElement("button");
+      editBtn.className = "icon-btn edit";
+      editBtn.innerHTML = editIcon;
+      editBtn.setAttribute("aria-label", "Edit task");
+      editBtn.addEventListener("click", () => startEdit(todo.id));
+      actions.appendChild(editBtn);
+    }
 
     const deleteBtn = document.createElement("button");
-    deleteBtn.className = "delete-btn";
-    deleteBtn.textContent = "Delete";
+    deleteBtn.className = "icon-btn delete";
+    deleteBtn.innerHTML = deleteIcon;
+    deleteBtn.setAttribute("aria-label", "Delete task");
     deleteBtn.addEventListener("click", () => deleteTodo(todo.id));
-
-    actions.append(editBtn, deleteBtn);
+    actions.appendChild(deleteBtn);
   }
 
   li.appendChild(actions);
   return li;
 }
 
-// 6. Add a task
+// 8. Add a task
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const text = input.value.trim();
 
   if (text === "") {
-    messageEl.textContent = "Please type a task first.";
+    showMessage("Please type a task first.");
     return;
   }
 
@@ -112,7 +172,7 @@ form.addEventListener("submit", (event) => {
   render();
 });
 
-// 7. Mark as completed / not completed
+// 9. Mark as completed / not completed
 function toggleDone(id) {
   todos = todos.map((todo) =>
     todo.id === id ? { ...todo, done: !todo.done } : todo
@@ -121,14 +181,22 @@ function toggleDone(id) {
   render();
 }
 
-// 8. Delete a task
+// 10. Delete one task, or clear all completed
 function deleteTodo(id) {
   todos = todos.filter((todo) => todo.id !== id);
   save();
   render();
+  showMessage("Task deleted successfully.", "success");
 }
 
-// 9. Edit a task
+clearBtn.addEventListener("click", () => {
+  todos = todos.filter((todo) => !todo.done);
+  save();
+  render();
+  showMessage("Completed tasks cleared.", "success");
+});
+
+// 11. Edit a task
 function startEdit(id) {
   editingId = id;
   messageEl.textContent = "";
@@ -139,7 +207,7 @@ function saveEdit(id, newText) {
   const text = newText.trim();
 
   if (text === "") {
-    messageEl.textContent = "A task cannot be empty.";
+    showMessage("A task cannot be empty.");
     return;
   }
 
@@ -158,5 +226,5 @@ function cancelEdit() {
   render();
 }
 
-// 10. Show the list when the page loads
+// 12. Show the lists when the page loads
 render();
