@@ -276,3 +276,151 @@ body {
     padding: 20px 16px;
   }
 }
+
+/* Login: header */
+.auth-btn {
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: #ffffff;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.auth-btn:hover {
+  background: var(--brand-light);
+}
+
+.user-greeting {
+  color: var(--brand-dark);
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.user-greeting.hidden,
+.modal.hidden {
+  display: none;
+}
+
+/* Login: popup */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background: rgba(40, 44, 70, 0.55);
+}
+
+.modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 32px 28px 28px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 20px 50px rgba(40, 44, 70, 0.3);
+}
+
+.modal-box h2 {
+  margin: 0 0 4px;
+  color: var(--brand-dark);
+}
+
+.modal-sub {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--brand-light);
+}
+
+#login-form label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+#login-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+}
+
+#login-form input:focus {
+  outline: none;
+  border-color: var(--brand);
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 70px;
+}
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  color: var(--brand-dark);
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.login-error {
+  min-height: 1.4em;
+  margin: 10px 0;
+  color: #d92b4b;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: var(--brand);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--brand-dark);
+}

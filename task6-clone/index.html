@@ -24,7 +24,8 @@
 
     <nav class="header-links">
       <a href="#">Host your home</a>
-      <a href="#" class="login">Log in</a>
+     <span id="user-greeting" class="user-greeting hidden"></span>
+    <a href="#" class="login" id="login-link">Log in</a>
     </nav>
   </header>
 
@@ -59,7 +60,7 @@
 
       <article class="card" data-category="beach" data-location="Bali, Indonesia">
         <div class="photo">
-          <img src="../assets/stays/stay4.jpg" alt="Private pool bungalow in Bali">
+          <img src="../assets/stays/stay2.jpg" alt="Private pool bungalow in Bali">
           <button class="heart" type="button" aria-label="Save to favourites">♥</button>
         </div>
         <div class="info">
@@ -74,7 +75,7 @@
 
       <article class="card" data-category="cabins" data-location="Aspen, USA">
         <div class="photo">
-          <img src="../assets/stays/stay2.jpg" alt="Log cabin in the mountains of Aspen">
+          <img src="../assets/stays/stay3.jpg" alt="Log cabin in the mountains of Aspen">
           <button class="heart" type="button" aria-label="Save to favourites">♥</button>
         </div>
         <div class="info">
@@ -89,7 +90,7 @@
 
       <article class="card" data-category="city" data-location="Tokyo, Japan">
         <div class="photo">
-          <img src="../assets/stays/stay3.jpg" alt="Modern loft in Tokyo">
+          <img src="../assets/stays/stay4.jpg" alt="Modern loft in Tokyo">
           <button class="heart" type="button" aria-label="Save to favourites">♥</button>
         </div>
         <div class="info">
@@ -173,6 +174,27 @@
     <p>&copy; 2026 StayHub. A practice project.</p>
   </footer>
 
+  <div id="login-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
+  <div class="modal-box">
+    <button id="close-modal" class="close" type="button" aria-label="Close">×</button>
+    <h2 id="login-title">Welcome back</h2>
+    <p class="modal-sub">Log in to your StayHub account.</p>
+
+    <form id="login-form" novalidate>
+      <label for="login-email">Email</label>
+      <input id="login-email" type="email" placeholder="you@example.com" autocomplete="email">
+
+      <label for="login-password">Password</label>
+      <div class="password-wrap">
+        <input id="login-password" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+        <button id="toggle-password" class="toggle" type="button">Show</button>
+      </div>
+
+      <p id="login-error" class="login-error"></p>
+      <button class="btn-primary" type="submit">Log in</button>
+    </form>
+  </div>
+</div>
   <script src="script.js"></script>
 </body>
 </html>
