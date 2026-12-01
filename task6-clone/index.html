@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StayHub - Find your next stay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="#">StayHub</a>
+
+    <form id="search-form" class="search" role="search">
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Where to? Try Paris or Bali"
+        autocomplete="off"
+        aria-label="Search destinations"
+      >
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+
+    <nav class="header-links">
+      <a href="#">Host your home</a>
+      <a href="#" class="login">Log in</a>
+    </nav>
+  </header>
+
+  <nav class="categories" aria-label="Stay types">
+    <button class="chip active" data-category="all" type="button">All</button>
+    <button class="chip" data-category="beach" type="button">Beach</button>
+    <button class="chip" data-category="cabins" type="button">Cabins</button>
+    <button class="chip" data-category="city" type="button">City</button>
+    <button class="chip" data-category="countryside" type="button">Countryside</button>
+    <button class="chip" data-category="luxury" type="button">Luxury</button>
+  </nav>
+
+  <main class="listings">
+    <p id="results-count" class="results-count"></p>
+
+    <section id="grid" class="grid">
+
+      <article class="card" data-category="beach" data-location="Santorini, Greece">
+        <div class="photo">
+          <img src="../assets/stays/stay1.jpg" alt="Cliffside villa in Santorini">
+          <button class="heart" type="button" aria-label="Save to favourites">♥</button>
+        </div>
+        <div class="info">
+          <div class="row">
+            <h3>Santorini, Greece</h3>
+            <span class="rating">★ 4.9</span>
+          </div>
+          <p class="desc">Cliffside villa with sea view</p>
+          <p class="price"><strong>$220</strong> night</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="beach" data-location="Bali, Indonesia">
+        <div class="photo">
+          <img src="../assets/stays/stay4.jpg" alt="Private pool bungalow in Bali">
+          <button class="heart" type="button" aria-label="Save to favourites">♥</button>
+        </div>
+        <div class="info">
+          <div class="row">
+            <h3>Bali, Indonesia</h3>
+            <span class="rating">★ 4.8</span>
+          </div>
+          <p class="desc">Private pool bungalow</p>
+          <p class="price"><strong>$135</strong> night</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="cabins" data-location="Aspen, USA">
+        <div class="photo">
+          <img src="../assets/stays/stay2.jpg" alt="Log cabin in the mountains of Aspen">
+          <button class="heart" type="button" aria-label="Save to favourites">♥</button>
+        </div>
+        <div class="info">
+          <div class="row">
+            <h3>Aspen, USA</h3>
+            <span class="rating">★ 4.9</span>
+          </div>
+          <p class="desc">Cosy mountain log cabin</p>
+          <p class="price"><strong>$180</strong> night</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="city" data-location="Tokyo, Japan">
+        <div class="photo">
+          <img src="../assets/stays/stay3.jpg" alt="Modern loft in Tokyo">
+          <button class="heart" type="button" aria-label="Save to favourites">♥</button>
+        </div>
+        <div class="info">
+          <div class="row">
+            <h3>Tokyo, Japan</h3>
+            <span class="rating">★ 4.7</span>
+          </div>
+          <p class="desc">Modern loft near the station</p>
+          <p class="price"><strong>$150</strong> night</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="city" data-location="Paris, France">
+        <div class="photo">
+          <img src="../assets/stays/stay5.jpg" alt="Charming flat by the river in Paris">
+          <button class="heart" type="button" aria-label="Save to favourites">♥</button>
+        </div>
+        <div class="info">
+          <div class="row">
+            <h3>Paris, France</h3>
+            <span class="rating">★ 4.8</span>
+          </div>
+          <p class="desc">Charming flat by the river</p>
+          <p class="price"><strong>$190</strong> night</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="countryside" data-location="Tuscany, Italy">
+        <div class="photo">
+          <img src="../assets/stays/stay6.jpg" alt="Farmhouse with vineyard in Tuscany">
+          <button class="heart" type="button" aria-label="Save to favourites">♥</button>
+        </div>
+        <div class="info">
+          <div class="row">
+            <h3>Tuscany, Italy</h3>
+            <span class="rating">★ 4.9</span>
+          </div>
+          <p class="desc">Farmhouse with vineyard</p>
+          <p class="price"><strong>$165</strong> night</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="luxury" data-location="Dubai, UAE">
+        <div class="photo">
+          <img src="../assets/stays/stay7.jpg" alt="Luxury penthouse in Dubai">
+          <button class="heart" type="button" aria-label="Save to favourites">♥</button>
+        </div>
+        <div class="info">
+          <div class="row">
+            <h3>Dubai, UAE</h3>
+            <span class="rating">★ 4.9</span>
+          </div>
+          <p class="desc">Penthouse with skyline views</p>
+          <p class="price"><strong>$420</strong> night</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="cabins" data-location="Lake Tahoe, USA">
+        <div class="photo">
+          <img src="../assets/stays/stay8.jpg" alt="Lakeside cabin at Lake Tahoe">
+          <button class="heart" type="button" aria-label="Save to favourites">♥</button>
+        </div>
+        <div class="info">
+          <div class="row">
+            <h3>Lake Tahoe, USA</h3>
+            <span class="rating">★ 4.8</span>
+          </div>
+          <p class="desc">Lakeside retreat with fireplace</p>
+          <p class="price"><strong>$210</strong> night</p>
+        </div>
+      </article>
+
+    </section>
+
+    <p id="no-results" class="no-results hidden">
+      No stays found. Try another destination or category.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 StayHub. A practice project.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
